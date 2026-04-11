@@ -1,29 +1,29 @@
 import { Layout, Menu, type MenuProps } from "antd";
 import { UploadOutlined, UserOutlined, VideoCameraOutlined } from '@ant-design/icons';
 import { createElement } from "react";
-import { Outlet } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 const { Header, Content, Footer, Sider } = Layout;
 
 const items : MenuProps['items']= [
   {
-    key:'1',
-    label:'Dashborad'
+    key:'Dashboard',
+    label:<NavLink to='/admin/dashboard'>'Dashboard'</NavLink>
   },
   {
-    key:'2',
-    label:'Profile'
-  },
-  {
-    key:'3',
+    key:'User Management',
     label:'User Management',
     children:[
       {
-        key:'1',
-        label:'student'
+        key:'Create Admin',
+        label:<NavLink to='/admin/create-admin'>'Create Admin'</NavLink>
       },
       {
-        key:'2',
-        label:'admin'
+        key:'Create Student',
+        label:<NavLink to='/admin/create-student'>'Create Student'</NavLink>
+      },
+      {
+        key:'Create Faculty',
+        label:<NavLink to='/admin/create-faculty'>'Create Faculty'</NavLink>
       },
     ]
   }

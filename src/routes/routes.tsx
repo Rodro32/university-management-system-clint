@@ -4,6 +4,9 @@ import About from "../pages/About";
 import Login from "../pages/Login";
 import AdminLayout from "../pages/admin/CreateStudent";
 import CreateStudent from "../pages/admin/CreateStudent";
+import CreateAdmin from "../pages/admin/CreateAdmin";
+import CreateFaculty from "../pages/admin/CreateFaculty";
+import { AdminPaths } from "./admin.routes";
 
 const router = createBrowserRouter([
   {
@@ -19,20 +22,7 @@ const router = createBrowserRouter([
   {
     path:'/admin',
     element:<App></App>,
-    children:[
-      {
-        index:true,
-        element:<AdminLayout></AdminLayout>
-      },
-      {
-        path:'dashboard',
-        element:<AdminLayout></AdminLayout>
-      },
-      {
-        path:'create-student',
-        element:<CreateStudent></CreateStudent>
-      }
-    ]
+    children:AdminPaths,
   },
   {
     path:'/login',
