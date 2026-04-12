@@ -3,7 +3,7 @@ import React from 'react';
 const AdminLayout = () => {
   return (
     <div>
-      <h1>Admin Layout</h1>
+      <h1>Admin</h1>
     </div>
   );
 };

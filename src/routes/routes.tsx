@@ -2,11 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 import About from "../pages/About";
 import Login from "../pages/Login";
-import AdminLayout from "../pages/admin/CreateStudent";
-import CreateStudent from "../pages/admin/CreateStudent";
-import CreateAdmin from "../pages/admin/CreateAdmin";
-import CreateFaculty from "../pages/admin/CreateFaculty";
-import { AdminPaths } from "./admin.routes";
+import {  adminRoutes } from "./admin.routes";
 
 const router = createBrowserRouter([
   {
@@ -22,7 +18,7 @@ const router = createBrowserRouter([
   {
     path:'/admin',
     element:<App></App>,
-    children:AdminPaths,
+    children:adminRoutes,
   },
   {
     path:'/login',

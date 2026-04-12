@@ -2,32 +2,9 @@ import { Layout, Menu, type MenuProps } from "antd";
 import { UploadOutlined, UserOutlined, VideoCameraOutlined } from '@ant-design/icons';
 import { createElement } from "react";
 import { NavLink, Outlet } from "react-router-dom";
+import { adminSidebarItems } from "../../routes/admin.routes";
 const { Header, Content, Footer, Sider } = Layout;
 
-const items : MenuProps['items']= [
-  {
-    key:'Dashboard',
-    label:<NavLink to='/admin/dashboard'>'Dashboard'</NavLink>
-  },
-  {
-    key:'User Management',
-    label:'User Management',
-    children:[
-      {
-        key:'Create Admin',
-        label:<NavLink to='/admin/create-admin'>'Create Admin'</NavLink>
-      },
-      {
-        key:'Create Student',
-        label:<NavLink to='/admin/create-student'>'Create Student'</NavLink>
-      },
-      {
-        key:'Create Faculty',
-        label:<NavLink to='/admin/create-faculty'>'Create Faculty'</NavLink>
-      },
-    ]
-  }
-]
 const MainLayout = () => {
   return (
     <div>
@@ -48,7 +25,8 @@ const MainLayout = () => {
         alignContent:"center"}}>
         <h1>University</h1>
         </div>
-        <Menu theme="dark" mode="inline" defaultSelectedKeys={['4']} items={items} />
+        <Menu theme="dark" mode="inline" defaultSelectedKeys={['4']} 
+        items={adminSidebarItems} />
       </Sider>
       <Layout>
         <Header style={{ padding: 0,  }} />
